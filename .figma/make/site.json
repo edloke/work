@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Edmund Loke — UI/UX Designer",
+  "description": "Edmund Loke’s UI/UX design portfolio, selected work, and case studies.",
+  "language": "en",
+  "robots": {
+    "index": true
+  }
+}
