@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import HrmsCaseStudy from "./HrmsCaseStudy";
 
 const A = "/assets";
 
@@ -397,7 +398,7 @@ export default function App() {
   }, []);
 
   if (page === "about") return <AboutPage />;
-  if (page === "hrms") return <CaseStudy type="hrms" />;
+  if (page === "hrms") return <HrmsCaseStudy />;
   if (page === "bash") return <CaseStudy type="bash" />;
   return <WorkPage />;
 }

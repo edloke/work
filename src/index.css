@@ -35,6 +35,20 @@
   font-weight: 400;
 }
 
+@font-face {
+  font-family: "Inter:Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
 @layer base {
   html {
     background: #f1f1f1;
@@ -128,7 +142,12 @@
 }
 
 .resume-link {
-  padding-inline: 16px;
+  width: auto;
+  height: 50px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
 }
 
 .mobile-resume,
