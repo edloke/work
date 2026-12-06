@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import HrmsCaseStudy from "./HrmsCaseStudy";
 
-const A = "/assets";
+const BASE_URL = import.meta.env.BASE_URL;
+const BASE_PATH = BASE_URL === "/" ? "" : BASE_URL.replace(/\/$/, "");
+const A = `${BASE_URL}assets`;
 
 type Page = "work" | "about" | "hrms" | "bash";
 
@@ -35,7 +37,7 @@ const workItems = [
 ];
 
 function navigate(page: Page) {
-  const path = page === "work" ? "/" : `/${page}`;
+  const path = `${BASE_PATH}${page === "work" ? "/" : `/${page}`}`;
   history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -384,7 +386,11 @@ function CaseStudy({ type }: { type: "hrms" | "bash" }) {
 }
 
 function pathToPage(): Page {
-  const path = location.pathname.replaceAll("/", "");
+  const relativePath =
+    BASE_PATH && location.pathname.startsWith(BASE_PATH)
+      ? location.pathname.slice(BASE_PATH.length)
+      : location.pathname;
+  const path = relativePath.replaceAll("/", "");
   return path === "about" || path === "hrms" || path === "bash" ? path : "work";
 }
 

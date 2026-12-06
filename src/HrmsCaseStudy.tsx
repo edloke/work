@@ -1,4 +1,4 @@
-const assetPathPrefix = "/assets";
+const assetPathPrefix = `${import.meta.env.BASE_URL}assets`;
 const imgImgPlaceholder = `${assetPathPrefix}/75a32.png`;
 const imgImage232 = `${assetPathPrefix}/263c3.png`;
 const imgImage233 = `${assetPathPrefix}/5ef81.png`;
@@ -21,7 +21,7 @@ export default function HrmsCaseStudy() {
     <div className="hrms-page bg-[#f1f1f1] content-stretch flex flex-col isolate items-center justify-center px-[32px] max-[520px]:px-[16px] relative size-full" data-node-id="2515:614" data-name="edmund's">
       <div className="content-stretch flex flex-col gap-[64px] isolate items-center justify-center max-w-[960px] py-[48px] relative shrink-0 w-full z-[1]" data-node-id="2515:615" data-name="Main Content">
         <div className="content-stretch flex items-center justify-between relative shrink-0 w-full z-[3]" data-node-id="2515:616">
-          <a href="/" aria-label="Back to work" className="backdrop-blur-[4px] bg-[rgba(255,255,255,0.9)] border border-[rgba(206,206,206,0.4)] border-solid content-stretch flex items-center justify-center p-[4px] relative rounded-[999px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.08)] shrink-0 size-[48px]" data-node-id="2515:617">
+          <a href={import.meta.env.BASE_URL} aria-label="Back to work" className="backdrop-blur-[4px] bg-[rgba(255,255,255,0.9)] border border-[rgba(206,206,206,0.4)] border-solid content-stretch flex items-center justify-center p-[4px] relative rounded-[999px] shadow-[0px_4px_16px_0px_rgba(0,0,0,0.08)] shrink-0 size-[48px]" data-node-id="2515:617">
             <div className="relative shrink-0 size-[28px]" data-node-id="2515:618" data-name="chevron-left">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgChevronLeft} />
             </div>
