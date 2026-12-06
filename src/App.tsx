@@ -6,15 +6,6 @@ const BASE_PATH = BASE_URL === "/" ? "" : BASE_URL.replace(/\/$/, "");
 const A = `${BASE_URL}assets`;
 
 type Page = "work" | "about" | "hrms" | "bash";
-type TransitionKind = "page" | "project";
-
-declare global {
-  interface Document {
-    startViewTransition?: (
-      update: () => void | Promise<void>,
-    ) => { finished: Promise<void> };
-  }
-}
 
 const workItems = [
   {
@@ -45,29 +36,11 @@ const workItems = [
   },
 ];
 
-function navigate(page: Page, transitionKind: TransitionKind = "page") {
+function navigate(page: Page) {
   const path = `${BASE_PATH}${page === "work" ? "/" : `/${page}`}`;
-  const updatePage = () => {
-    history.pushState({}, "", path);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!document.startViewTransition || reduceMotion) {
-    updatePage();
-    return;
-  }
-
-  document.documentElement.dataset.transition = transitionKind;
-  const transition = document.startViewTransition(async () => {
-    updatePage();
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-  });
-
-  transition.finished.finally(() => {
-    delete document.documentElement.dataset.transition;
-  });
+  history.pushState({}, "", path);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function Logo() {
@@ -162,7 +135,7 @@ function WorkPage() {
             <button
               className={`project-card card-${index + 1}`}
               key={`${item.title}-${item.year}`}
-              onClick={() => item.page && navigate(item.page, "project")}
+              onClick={() => item.page && navigate(item.page)}
             >
               <div className="project-image">
                 <img src={`${A}/${item.image}`} alt="" />
@@ -436,7 +409,7 @@ export default function App() {
 
   if (page === "about") return <AboutPage />;
   if (page === "hrms")
-    return <HrmsCaseStudy onBack={() => navigate("work", "project")} />;
+    return <HrmsCaseStudy onBack={() => navigate("work")} />;
   if (page === "bash") return <CaseStudy type="bash" />;
   return <WorkPage />;
 }

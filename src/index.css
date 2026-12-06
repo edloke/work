@@ -1437,92 +1437,8 @@ footer {
   }
 }
 
-@keyframes page-transition-out {
-  to {
-    transform: translateY(-4px);
-    opacity: 0;
-  }
-}
-
-@keyframes page-transition-in {
-  from {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-}
-
-@keyframes project-page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes project-page-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes fallback-page-enter {
-  from {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fallback-detail-enter {
-  from {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.main-shell {
-  animation: fallback-page-enter 240ms ease-out both;
-}
-
-.case-page .case-shell,
-.hrms-page > [data-node-id="2515:615"] {
-  animation: fallback-detail-enter 280ms ease-out both;
-}
-
-html[data-transition] .main-shell,
-html[data-transition] .case-page .case-shell,
-html[data-transition] .hrms-page > [data-node-id="2515:615"] {
-  animation: none;
-}
-
-html[data-transition="page"]::view-transition-old(root) {
-  animation: page-transition-out 140ms ease-in both;
-}
-
-html[data-transition="page"]::view-transition-new(root) {
-  animation: page-transition-in 220ms ease-out both;
-}
-
-html[data-transition="project"]::view-transition-old(root) {
-  animation: project-page-out 120ms ease-in both;
-}
-
-html[data-transition="project"]::view-transition-new(root) {
-  animation: project-page-in 240ms ease-out both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .music-card::before,
-  .main-shell,
-  .case-page .case-shell,
-  .hrms-page > [data-node-id="2515:615"],
   .record-disc.is-spinning {
     animation: none;
   }
@@ -1538,8 +1454,4 @@ html[data-transition="project"]::view-transition-new(root) {
     transition: none;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
 }
