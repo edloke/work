@@ -402,22 +402,46 @@ footer {
   place-items: center;
 }
 
-.record img {
-  width: 132px;
-}
-
-.record::before {
-  position: absolute;
+.record-disc {
+  position: relative;
   width: 320px;
   height: 320px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background: rgb(255 255 255 / 32%);
+  background:
+    radial-gradient(circle at center, transparent 0 29%, rgb(255 255 255 / 14%) 29.5% 30%, transparent 30.5% 47%, rgb(255 255 255 / 12%) 47.5% 48%, transparent 48.5%),
+    repeating-radial-gradient(circle at center, transparent 0 4px, rgb(129 82 32 / 8%) 5px, transparent 6px),
+    conic-gradient(from 24deg, rgb(255 255 255 / 46%), rgb(255 255 255 / 12%) 20%, rgb(255 240 193 / 42%) 42%, rgb(255 255 255 / 8%) 68%, rgb(255 255 255 / 44%));
   box-shadow: 0 3px 12px rgb(0 0 0 / 16%);
-  content: "";
+  transition: box-shadow 180ms ease, scale 180ms ease;
+  will-change: transform;
 }
 
-.record img {
-  z-index: 1;
+.record:hover .record-disc {
+  scale: 1.015;
+  box-shadow: 0 7px 18px rgb(0 0 0 / 20%);
+}
+
+.record:focus-visible {
+  border-radius: 50%;
+  outline: 3px solid #1359d2;
+  outline-offset: 5px;
+}
+
+.record-disc.is-spinning {
+  animation: vinyl-spin 2.4s linear infinite;
+}
+
+.record-disc img {
+  width: 132px;
+  height: 132px;
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 .playlist {
@@ -941,7 +965,7 @@ footer {
     height: 240px;
   }
 
-  .record::before {
+  .record-disc {
     width: 240px;
     height: 240px;
   }
@@ -1062,5 +1086,11 @@ footer {
 
   .closing {
     padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-disc.is-spinning {
+    animation: none;
   }
 }

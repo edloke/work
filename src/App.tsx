@@ -175,6 +175,8 @@ const aboutCopy = (
 );
 
 function AboutPage() {
+  const [vinylPlaying, setVinylPlaying] = useState(true);
+
   return (
     <div className="page">
       <main className="main-shell">
@@ -196,9 +198,17 @@ function AboutPage() {
             </div>
           </article>
           <section className="music-card">
-            <div className="record">
-              <img src={`${A}/55311.svg`} alt="" />
-            </div>
+            <button
+              type="button"
+              className="record"
+              aria-label={vinylPlaying ? "Pause vinyl" : "Play vinyl"}
+              aria-pressed={vinylPlaying}
+              onClick={() => setVinylPlaying((playing) => !playing)}
+            >
+              <span className={`record-disc ${vinylPlaying ? "is-spinning" : ""}`}>
+                <img src={`${A}/55311.svg`} alt="" />
+              </span>
+            </button>
             <div className="playlist">
               <img src={`${A}/4965c.png`} alt="A music playlist" />
               <small>
