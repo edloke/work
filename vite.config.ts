@@ -15,11 +15,12 @@ export default defineConfig(({ mode }) => {
   const githubPagesBase = repositoryName ? `/${repositoryName}/` : '/'
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL
-      ? `${process.env.FIGMA_PUBLIC_URL}/`
-      : process.env.GITHUB_ACTIONS === 'true'
+    base:
+      process.env.GITHUB_PAGES === 'true' || process.env.GITHUB_ACTIONS === 'true'
         ? githubPagesBase
-        : '/',
+        : process.env.FIGMA_PUBLIC_URL
+          ? `${process.env.FIGMA_PUBLIC_URL}/`
+          : '/',
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
