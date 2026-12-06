@@ -96,6 +96,10 @@
   justify-content: space-between;
 }
 
+.site-header {
+  isolation: isolate;
+}
+
 .logo {
   width: 40px;
   height: 40px;
@@ -338,6 +342,37 @@ footer {
   line-height: 20px;
   letter-spacing: -0.28px;
   text-align: center;
+}
+
+@media (min-width: 761px) {
+  .site-header {
+    position: sticky;
+    z-index: 30;
+    top: 20px;
+  }
+
+  .site-header::before {
+    position: absolute;
+    z-index: -1;
+    top: -20px;
+    left: 50%;
+    width: 100vw;
+    height: 104px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      #f1f1f1 0%,
+      rgb(241 241 241 / 96%) 42%,
+      rgb(241 241 241 / 72%) 68%,
+      transparent 100%
+    );
+    pointer-events: none;
+    content: "";
+  }
+
+  .desktop-nav {
+    filter: drop-shadow(0 8px 18px rgb(48 48 48 / 7%));
+  }
 }
 
 .about-stack {

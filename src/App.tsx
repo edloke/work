@@ -81,7 +81,7 @@ function BottomNav({ current }: { current: "work" | "about" }) {
         <span>Work</span>
       </button>
       <button className={current === "about" ? "active" : ""} onClick={() => navigate("about")}>
-        <img src={`${A}/9e9ab.svg`} alt="" />
+        <img src={`${A}/116e6.svg`} alt="" />
         <span>About</span>
       </button>
     </nav>
