@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="gmail 1">
+<path id="Vector" d="M12 12V39C12 39.5522 11.5523 40 11 40H5C3.89544 40 3 39.1046 3 38V12H12Z" fill="#FB413B"/>
+<path id="Vector_2" d="M45 12V38C45 39.1046 44.1046 40 43 40H37C36.4478 40 36 39.5522 36 39V12H45Z" fill="url(#paint0_linear_0_5)"/>
+<path id="Vector_3" d="M37.6044 9.05554C39.5068 7.45632 42.345 7.70202 43.9442 9.60438C45.5434 11.5067 45.2978 14.345 43.3954 15.9442L25.2868 31.168C24.5428 31.7934 23.4568 31.7934 22.7128 31.168L4.60438 15.9442C2.70202 14.345 2.45632 11.5067 4.05554 9.60438C5.6548 7.70202 8.49304 7.45632 10.3954 9.05554L23.9998 20.492L37.6044 9.05554Z" fill="url(#paint1_linear_0_5)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_5" x1="40.5" y1="12" x2="40.5" y2="40.346" gradientUnits="userSpaceOnUse">
+<stop offset="0.408" stop-color="#3AC566"/>
+<stop offset="1" stop-color="#338BFD"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="45" y1="20.126" x2="3" y2="20.126" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAD917"/>
+<stop offset="0.33" stop-color="#F74B47"/>
+<stop offset="0.66" stop-color="#F74B47"/>
+<stop offset="1" stop-color="#FF64A0"/>
+</linearGradient>
+</defs>
+</svg>
