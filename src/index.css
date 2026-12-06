@@ -534,25 +534,20 @@ footer {
 
 .playlist {
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 8px;
+  min-width: 0;
+  overflow: hidden;
   border-radius: 24px;
-  background: #f8f8fa;
+  background: transparent;
 }
 
-.playlist img {
+.playlist iframe {
+  display: block;
   width: 100%;
-  height: 340px;
-  object-fit: cover;
-  object-position: top;
-}
-
-.playlist small {
-  padding: 8px 16px;
-  color: #303030;
-  font-size: 10px;
+  max-width: 660px;
+  height: 450px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
 }
 
 .about-panels {
@@ -1064,11 +1059,7 @@ footer {
   }
 
   .playlist {
-    height: 300px;
-  }
-
-  .playlist img {
-    height: 250px;
+    height: 450px;
   }
 
   .about-panels {

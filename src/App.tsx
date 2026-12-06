@@ -213,10 +213,14 @@ function AboutPage() {
               </span>
             </button>
             <div className="playlist">
-              <img src={`${A}/4965c.png`} alt="A music playlist" />
-              <small>
-                Credits: <u>Vinyl Effect</u>
-              </small>
+              <iframe
+                title="启示录 on Apple Music"
+                allow="autoplay *; encrypted-media *;"
+                frameBorder="0"
+                height="450"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                src="https://embed.music.apple.com/my/album/%E5%90%AF%E7%A4%BA%E5%BD%95/1641502284"
+              />
             </div>
           </section>
           <section className="about-panels">
