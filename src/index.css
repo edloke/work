@@ -1494,18 +1494,19 @@ footer {
   }
 }
 
-.page {
+.main-shell {
   animation: fallback-page-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.case-page,
-.hrms-page {
+.case-page .case-shell,
+.hrms-page > [data-node-id="2515:615"] {
   transform-origin: 50% 18%;
   animation: fallback-detail-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-html[data-transition] .page,
-html[data-transition] .hrms-page {
+html[data-transition] .main-shell,
+html[data-transition] .case-page .case-shell,
+html[data-transition] .hrms-page > [data-node-id="2515:615"] {
   animation: none;
 }
 
@@ -1543,9 +1544,9 @@ html[data-transition="project"]::view-transition-new(root) {
 
 @media (prefers-reduced-motion: reduce) {
   .music-card::before,
-  .page,
-  .case-page,
-  .hrms-page,
+  .main-shell,
+  .case-page .case-shell,
+  .hrms-page > [data-node-id="2515:615"],
   .record-disc.is-spinning {
     animation: none;
   }
